@@ -1,0 +1,336 @@
+/*
+Theme Name: Elite Space Theme
+Theme URI: 
+Author: Antigravity
+Author URI: 
+Description: A premium, space-themed WordPress theme for Elite Dangerous squads. Features an animated starfield background, glassmorphism UI, and neon accents.
+Version: 1.0.0
+Text Domain: elite-space-theme
+*/
+
+:root {
+    --space-bg: #030712;
+    --space-panel: rgba(15, 23, 42, 0.7);
+    --space-border: rgba(56, 189, 248, 0.2);
+    --space-accent: #ff7100; /* Elite Orange */
+    --space-accent-alt: #0ea5e9; /* Elite Blue */
+    --space-text: #f8fafc;
+    --space-text-muted: #94a3b8;
+    --glass-blur: blur(12px);
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--space-bg);
+    color: var(--space-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--space-accent);
+    margin-top: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+a {
+    color: var(--space-accent-alt);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--space-accent);
+}
+
+/* Starfield Background */
+.starfield-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: radial-gradient(circle at center, #0b1120 0%, #030712 100%);
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 5s infinite linear;
+    opacity: 0.5;
+}
+
+.stars2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 10px 10px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 150px 150px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 60px 170px, #ffffff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 300px 300px;
+    animation: twinkle 7s infinite linear;
+    opacity: 0.3;
+}
+
+@keyframes twinkle {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-200px); }
+}
+
+/* Layout */
+.site-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.site-header {
+    background: rgba(3, 7, 18, 0.8);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--space-border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-branding {
+    order: 2;
+}
+
+.site-branding .site-title {
+    margin: 0;
+    font-size: 1.5rem;
+    text-align: right;
+}
+
+.site-branding .site-title a {
+    color: var(--space-text);
+}
+
+.main-navigation {
+    order: 1;
+}
+
+.main-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.main-navigation li {
+    position: relative;
+}
+
+.main-navigation a {
+    color: var(--space-text);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 0.5rem;
+    position: relative;
+    display: block;
+    white-space: nowrap;
+}
+
+.main-navigation a:hover {
+    color: var(--space-accent);
+}
+
+.main-navigation a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--space-accent);
+    transition: width 0.3s ease;
+}
+
+.main-navigation a:hover::after {
+    width: 100%;
+}
+
+/* Dropdown Base styles */
+.main-navigation ul ul.sub-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(3, 7, 18, 0.95);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--space-border);
+    border-radius: 4px;
+    min-width: 220px;
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Scrollbar for Dropdowns */
+.main-navigation ul ul.sub-menu::-webkit-scrollbar {
+    width: 6px;
+}
+.main-navigation ul ul.sub-menu::-webkit-scrollbar-track {
+    background: rgba(3, 7, 18, 0.5);
+    border-radius: 4px;
+}
+.main-navigation ul ul.sub-menu::-webkit-scrollbar-thumb {
+    background: var(--space-accent-alt);
+    border-radius: 4px;
+}
+.main-navigation ul ul.sub-menu::-webkit-scrollbar-thumb:hover {
+    background: var(--space-accent);
+}
+
+/* Show dropdown on hover */
+.main-navigation li:hover > ul.sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* 3rd Level Dropdown (Taco Corp -> Systems) */
+.main-navigation ul ul.sub-menu ul.sub-menu {
+    top: 0;
+    left: 100%;
+    margin-left: 2px;
+    transform: translateX(10px);
+    /* Only allow scrolling on the 3rd level so it doesn't get clipped by the 2nd level */
+    max-height: 70vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.main-navigation ul.sub-menu li:hover > ul.sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Sub-menu Link Hover styling */
+.main-navigation ul ul.sub-menu a {
+    padding: 0.8rem 1.5rem;
+}
+
+.main-navigation ul ul.sub-menu a::after {
+    display: none; /* Hide the bottom underline animation for dropdowns */
+}
+
+.main-navigation ul ul.sub-menu a:hover {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--space-accent-alt); /* Turn blue on hover in dropdown */
+}
+
+.site-content {
+    flex: 1;
+    padding: 3rem 0;
+}
+
+.glass-panel {
+    background: var(--space-panel);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--space-border);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 2rem;
+}
+
+/* Blog Entry Header */
+.entry-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--space-border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.title-wrapper .entry-title {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.entry-meta {
+    color: var(--space-accent);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    margin-left: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.site-footer {
+    background: rgba(3, 7, 18, 0.9);
+    border-top: 1px solid var(--space-border);
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--space-text-muted);
+    font-size: 0.9rem;
+}
+
+/* WP Core Adjustments */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.wp-block-image {
+    margin-bottom: 1.5rem;
+}
+
+.aligncenter {
+    display: block;
+    margin: 0 auto;
+}
